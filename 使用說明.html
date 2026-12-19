@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>會議記錄 · 快速使用說明</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4fa;color:#273553;font:16px/1.7 "Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:815px;margin:32px auto;background:white;border:1px solid #dde3f2;border-radius:20px;padding:35px 45px}
+header{display:flex;align-items:center;gap:11px;font-weight:700;color:#444bc5}svg{width:34px;height:34px}small{margin-left:auto;font-weight:500;color:#556584}
+h1{margin:17px 0 12px;font-size:29px;line-height:1.35;color:#17274a}
+p,h2,h3{margin:0}b,strong,h2,h3{color:#192959}code{font:.95em Consolas,monospace;overflow-wrap:anywhere;color:#343bb5;font-weight:600}
+.hint{padding:12px 16px;background:#f0f3ff;border-radius:10px}
+ol{padding:0;margin:14px 0;list-style:none;counter-reset:step}
+li{position:relative;padding:11px 0 11px 43px;counter-increment:step}
+li:before{content:counter(step);position:absolute;top:12px;left:0;text-align:center;font-weight:700;line-height:30px;width:30px;color:white;background:#5157d7;border-radius:10px}
+li+li{border-top:1px solid #e9edf5}h2{font-size:18px}h3{font-size:19px;margin:0 0 6px}
+aside{background:#edf8f6;border-radius:12px;padding:16px 20px}aside h3{color:#115f5a}aside p+p{margin-top:7px}
+footer{font-size:14px;color:#4c5e7e;margin-top:14px}
+@media(max-width:650px){main{margin:0;border:none;padding:22px 18px;border-radius:0}h1{font-size:25px}li{padding-left:38px}header{font-size:15px}small{font-size:12px}}
+@page{size:A4;margin:14mm}
+@media print{body{font-size:11pt;background:white}main{padding:0;border:none;margin:0}li{padding-block:8px}li:before{color:#4145bd;background:none;border:1px solid #5252bb;top:9px}.hint,aside{border:1px solid #ccd7e3}h1{font-size:21pt}h2,h3{font-size:13pt}li,aside{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#5157d7"/><path d="M8 15v5m6-11v16m6-13v10m6-7v4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+會議記錄 <small>Windows x64 免安裝版　V1.5.2</small>
+</header>
+<h1>從開會到匯出，五步完成</h1>
+<p class="hint">在 Windows x64 電腦上，對 ZIP 按右鍵選<strong>「全部解壓縮」</strong>，打開 <code>meeting-notes</code> 資料夾。已內附 Node.js，無須安裝 Codex 或其他套件。</p>
+<ol>
+<li><h2>雙擊 <code>start.cmd</code>，保留黑色視窗</h2>
+<p>瀏覽器會自動開啟。新空間的帳號和密碼都是 <code>admin</code>，首次登入須改成至少 12 字元的新密碼。已有帳號就用原密碼。</p></li>
+<li><h2>建立會議，測試麥克風</h2>
+<p>填入會議名稱、日期和參與名單。下週沿用相同姓名。進入「即時逐字稿」選「麥克風測試」，選好裝置，可勾選「同時試轉中文」。</p></li>
+<li><h2>取得全員同意，開始記錄</h2>
+<p>選「裝置端中文」，勾選同意並按「啟動麥克風」。等顯示「辨識中」再說話。保持分頁在前景，每人先說自己的名字，例如<strong>「張仲賢報告，這週……」</strong>。也可點姓名換人或手動貼入文字。</p></li>
+<li><h2>用鉛筆修正報告人</h2>
+<p>選正確姓名。若常聽錯，勾「同時儲存為共用別名」，核對誤聽的名字再儲存。下週有此人出席就能沿用。</p></li>
+<li><h2>停止收音，核對並匯出</h2>
+<p>按「停止」。從總覽或樹狀圖點大綱看原話，核對重要度與進度，再匯出逐字稿或紀要。確認已同步後，在黑色視窗按 <b>Ctrl+C</b> 結束服務。</p></li>
+</ol>
+<aside>
+<h3>資料在哪裡？換電腦怎麼辦？</h3>
+<p>正式資料在 <code>meeting-notes\data\meetings.sqlite</code>。管理員、成員權限、逐字稿和別名都在裡面。<code>preview.cmd</code> 的範例資料另存。</p>
+<p><strong>搬到新電腦</strong>　先停止服務，安全複製整個 <code>meeting-notes</code> 資料夾，包含 <code>data</code>、<code>runtime</code> 和 <code>offline</code>。到新機雙擊 <code>start.cmd</code>，用原帳密登入。只解壓新版 ZIP 會得到空白空間。</p>
+<p><strong>多人共用</strong>　讓大家連到同一台主機的私人 HTTPS 網址。各自複製的資料不會同步。請勿傳閱資料庫或共用管理員密碼。</p>
+</aside>
+<footer>網頁沒開啟時，請看黑色視窗的網址，預設為 <code>http://127.0.0.1:8726</code>。若顯示連接埠已被占用，先在舊版確認同步、停止服務，再啟動新版。管理帳號與部署詳見 README.md。</footer>
+</main>
+</body>
+</html>

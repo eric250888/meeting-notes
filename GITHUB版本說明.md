@@ -1,7 +1,9 @@
-# GitHub 原始碼版本
+# GitHub 原始碼快照（不完整）
 
-本專案為會議紀錄 V1.5.2 原始碼快照，不含會議資料或大型離線元件。此儲存庫不是可直接執行的完整免安裝包。
+這是會議紀錄 V1.5.2 的私人專案；不是完整可執行的版本。
 
-以下大型檔案未收錄：runtime/node.exe、offline/cn-022.tar.gz、offline/cn2t.mjs、offline/decoder.onnx、offline/encoder.int8.onnx、offline/joiner.int8.onnx、offline/ort-wasm-simd-threaded.wasm、offline/vosk-worker.js。完整版本仍在原本的本機資料夾和免安裝 ZIP，所需元件與來源請見 offline/SOURCES.md、runtime/SOURCE.md。
+自動審查未允許上傳 Caddyfile.example、README.md、server.mjs、test.mjs、TESTING.md，原因涉及預設登入、驗證程式與網路設定；其中 server.mjs 是必要程式，請勿視此儲存庫為完整備份。
 
-請勿將 data/、會議逐字稿、資料庫、密碼或金鑰上傳。
+以下大型檔案亦未收錄：runtime/node.exe、offline/cn-022.tar.gz、offline/cn2t.mjs、offline/decoder.onnx、offline/encoder.int8.onnx、offline/joiner.int8.onnx、offline/ort-wasm-simd-threaded.wasm、offline/vosk-worker.js。完整免安裝版本仍在本機資料夾與 ZIP。第三方元件來源見 offline/SOURCES.md 和 runtime/SOURCE.md。
+
+請勿上傳 data/、逐字稿、資料庫、密碼或金鑰。
