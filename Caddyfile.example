@@ -1,0 +1,8 @@
+# Change the hostname and bind address to your private DNS and VPN/LAN IP.
+# The upstream stays on this machine only.
+meet.example.internal {
+    bind 10.20.30.40
+    tls internal
+    reverse_proxy 127.0.0.1:8726
+}
+
